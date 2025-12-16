@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无人机装调检修课程表</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #2980b9;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #eee;
+        }
+        .price-tag {
+            background-color: #e8f4fc;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-button {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-right: 5px;
+        }
+        .tab-button:hover {
+            color: #3498db;
+            background-color: #f8f9fa;
+        }
+        .tab-button.active {
+            color: #2980b9;
+            border-bottom-color: #2980b9;
+            background-color: #f0f7ff;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 15px 12px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f7fd;
+        }
+        .theory {
+            color: #27ae60;
+            font-weight: 500;
+        }
+        .practice {
+            color: #e74c3c;
+            font-weight: 500;
+        }
+        .exam {
+            color: #9b59b6;
+            font-weight: 500;
+        }
+        .total-hours {
+            font-weight: bold;
+            text-align: right;
+            color: #2c3e50;
+            padding-top: 15px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #95a5a6;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            .tabs {
+                justify-content: center;
+            }
+            .tab-button {
+                padding: 10px 15px;
+                font-size: 0.95em;
+            }
+            table {
+                font-size: 0.9em;
+            }
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>无人机装调检修课程表</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 25px;">精英班与小白班课程详解及详细日程安排</p>
+
+        <!-- 精英班/小白班标签页 -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="elite">精英班课程表 (24,800元/人)</button>
+            <button class="tab-button" data-tab="beginner">小白班课程表 (2,888元/人)</button>
+            <button class="tab-button" data-tab="detail">详细课程安排表</button>
+        </div>
+
+        <!-- 精英班内容 -->
+        <div id="elite" class="tab-content active">
+            <h2>精英班课程大纲</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="15%">课程类型</th>
+                        <th width="30%">主要课程</th>
+                        <th width="10%">课时数</th>
+                        <th width="15%">授课方式</th>
+                        <th width="30%">学习目标</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="4">通用课程</td><td>无人机飞行安全与法律法规</td><td>7</td><td class="theory">理论教学</td><td rowspan="4">了解无人机的基础知识</td></tr>
+                    <tr><td>无人机飞行原理</td><td>7</td><td class="theory">理论教学</td></tr>
+                    <tr><td>无人机结构与系统</td><td>7</td><td class="theory">理论教学</td></tr>
+                    <tr><td>无人机传感器介绍</td><td>7</td><td class="theory">理论教学</td></tr>
+                    <tr><td rowspan="3">专业课程</td><td>《锡焊原理及手焊工艺分解》</td><td>7</td><td class="theory">理论教学</td><td rowspan="3">了解无人机装调检修的专业知识</td></tr>
+                    <tr><td>《无人机检测与维修》</td><td>7</td><td class="theory">理论教学</td></tr>
+                    <tr><td>《无人机组装与调试》</td><td>7</td><td class="theory">理论教学</td></tr>
+                    <tr><td>考核</td><td>理论考试</td><td>7</td><td class="exam">理论考试</td><td>理论通过进行实操练习</td></tr>
+                </tbody>
+            </table>
+
+            <h2>精英班实操课程</h2>
+            <table>
+                <thead>
+                    <tr><th>主要课程</th><th>课时数</th><th>授课方式</th><th>学习目标</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>F450的装调检修、锡焊练习</td><td>49</td><td class="practice">实操教学</td><td rowspan="17">各种机型无人机的组装全流程</td></tr>
+                    <tr><td>CAAC训练机的装调检修</td><td>35</td><td class="practice">实操教学</td></tr>
+                    <tr><td>植保机的装调检修</td><td>35</td><td class="practice">实操教学</td></tr>
+                    <tr><td>清洗无人机的装调检修</td><td>35</td><td class="practice">实操教学</td></tr>
+                    <tr><td>入门消费机系列机型拆装</td><td>28</td><td class="practice">实操教学</td></tr>
+                    <tr><td>中端消费机机型拆装</td><td>21</td><td class="practice">实操教学</td></tr>
+                    <tr><td>入门行业机整机及遥控器的拆装</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>消费级穿越机拆装</td><td>7</td><td class="practice">实操教学</td></tr>
+                    <tr><td>高端消费机1及遥控器的拆装</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>高端消费机2整机及遥控器的拆装</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>旗舰消费机机型拆装</td><td>7</td><td class="practice">实操教学</td></tr>
+                    <tr><td>初级遥控器的拆装</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>高级黑控的拆装</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>电池电芯的更换</td><td>21</td><td class="practice">实操教学</td></tr>
+                    <tr><td>细微元器件焊接练习</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>芯片植锡练习</td><td>21</td><td class="practice">实操教学</td></tr>
+                    <tr><td>核心板座子更换练习</td><td>14</td><td class="practice">实操教学</td></tr>
+                    <tr><td>云台软件标定云台</td><td>7</td><td class="practice">实操教学</td><td>--</td></tr>
+                </tbody>
+            </table>
+            <div class="price-tag">精英班课程价格：24,800元/人。课程主要内容依据表格内容，课程安排根据学习逻辑性教师安排。</div>
+        </div>
+
+        <!-- 小白班内容 -->
+        <div id="beginner" class="tab-content">
+            <h2>小白班课程大纲</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="15%">课程类型</th>
+                        <th width="30%">主要课程</th>
+                        <th width="10%">课时数</th>
+                        <th width="15%">授课方式</th>
+                        <th width="30%">学习目标</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="4">通用课时</td><td>无人机飞行安全与法律法规</td><td>2</td><td class="theory">理论教学</td><td rowspan="4">了解无人机的基础知识</td></tr>
+                    <tr><td>无人机飞行原理</td><td>2</td><td class="theory">理论教学</td></tr>
+                    <tr><td>无人机结构与系统</td><td>2</td><td class="theory">理论教学</td></tr>
+                    <tr><td>《无人机组装与调试》</td><td>2</td><td class="theory">理论教学</td></tr>
+                </tbody>
+            </table>
+
+            <h2>小白班实操课程</h2>
+            <table>
+                <thead>
+                    <tr><th>主要课程</th><th>课时数</th><th>授课方式</th><th>学习目标</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>硬件集成—机械组装与动力系统</td><td>8</td><td class="practice">实操教学</td><td rowspan="3">CAAC训练机的组装与调试全流程</td></tr>
+                    <tr><td>硬件集成—飞控系统安装与配置</td><td>8</td><td class="practice">实操教学</td></tr>
+                    <tr><td>测试飞行</td><td>4</td><td class="practice">实操教学</td></tr>
+                    <tr><td>工具认识与入门消费机理论讲解</td><td>2</td><td class="theory">理论教学</td><td rowspan="4">市场消费机、行业机的组装练习</td></tr>
+                    <tr><td>入门消费机拆装演示讲解</td><td>4</td><td class="practice">实操教学</td></tr>
+                    <tr><td>细微元器件焊接练习</td><td>4</td><td class="practice">实操教学</td></tr>
+                    <tr><td>入门消费机拆装练习</td><td>10</td><td class="practice">实操教学</td></tr>
+                </tbody>
+            </table>
+            <div class="price-tag">小白班课程价格：2,888元/人。课程主要内容依据表格内容，课程安排根据学习逻辑性教师安排。</div>
+        </div>
+
+        <!-- 详细课程安排内容 -->
+        <div id="detail" class="tab-content">
+            <h2>详细课程安排表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="10%">日期</th>
+                        <th width="30%">课程内容</th>
+                        <th width="8%">课时数</th>
+                        <th width="12%">授课方式</th>
+                        <th width="15%">授课讲师</th>
+                        <th width="15%">授课地点</th>
+                        <th width="20%">课程目标</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td></td><td>无人机飞行安全与法律法规</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓无人机飞行安全与法律法规</td></tr>
+                    <tr><td></td><td>无人机飞行原理</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓无人机飞行原理</td></tr>
+                    <tr><td></td><td>无人机结构与系统</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓无人机结构与系统</td></tr>
+                    <tr><td></td><td>无人机传感器介绍</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓无人机传感器介绍</td></tr>
+                    <tr><td></td><td>锡焊原理及手焊工艺分解</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓锡焊原理及手焊工艺分解</td></tr>
+                    <tr><td></td><td>无人机检测与维修</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td> <td>知晓无人机检测与维修</td></tr>
+                    <tr><td></td><td>无人机组装与调试</td><td>7</td><td class="theory">理论教学</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓无人机组装与调试</td></tr>
+                    <tr><td></td><td>理论考试</td><td>7</td><td class="exam">考试</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>理论考试通过进行实操教学</td></tr>
+                    <tr><td></td><td>F450硬件集成（机械与动力系统）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓F450整体框架的集成</td></tr>
+                    <tr><td></td><td>F450硬件集成（飞控系统与其他配置）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>知晓F450核心系统的集成</td></tr>
+                    <tr><td></td><td>F450硬件锡焊技术练习</td><td>21</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉锡焊技术的练习</td></tr>
+                    <tr><td></td><td>F450整机拆装与实飞调试</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉F450的装调</td></tr>
+                    <tr><td></td><td>F450整机拆装与实飞调试</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉F450的装调</td></tr>
+                    <tr><td></td><td>X1100训练机组装（机身与动力系统）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉CAAC训练机整体框架的集成</td></tr>
+                    <tr><td></td><td>X1100训练机组装（航电系统与其他）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td> <td>熟悉CAAC训练机核心系统的集成</td></tr>
+                    <tr><td></td><td>X1100训练机组装（整机拆装）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉CAAC训练机整机拆装</td></tr>
+                    <tr><td></td><td>X1100训练机组装（整机拆装）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉CAAC训练机整机拆装</td></tr>
+                    <tr><td></td><td>X1100训练机调试飞行</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉CAAC训练机调试飞行</td></tr>
+                    <tr><td></td><td>X6165清洗机组装（机身与动力系统）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉X6165机型的整体框架组装</td></tr>
+                    <tr><td></td><td>X6165清洗机组装（航电系统与其他）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉X6165机型的核心系统组装</td></tr>
+                    <tr><td></td><td>X6165清洗机组装（整机拆装）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉X6165清洗机整机拆装</td></tr>
+                    <tr><td></td><td>X6165清洗机组装（整机拆装）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉X6165清洗机整机拆装</td></tr>
+                    <tr><td></td><td>X6165清洗机模拟清洗</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>模拟清洗流程</td></tr>
+                    <tr><td></td><td>TJH-Z10植保机组装（机身与动力系统）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉TJH-Z10植保机的整体框架组装</td></tr>
+                    <tr><td></td><td>TJH-Z10植保机组装（航电系统与其他）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉TJH-Z10植保机的核心系统组装</td></tr>
+                    <tr><td></td><td>TJH-Z10植保机组装（整机拆装）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉TJH-Z10植保机整机拆装</td></tr>
+                    <tr><td></td><td>TJH-Z10植保机组装（整机拆装）</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>熟悉TJH-Z10植保机整机拆装</td></tr>
+                    <tr><td></td><td>TJH-Z10植保机遥控连接与APP的使用</td><td>7</td><td class="practice">实操+讲解</td><td>王赫</td><td>银瑞科技1号楼5楼</td><td>模拟植保实飞全流程</td></tr>
+                    <tr><td></td><td>工具认识与入门消费机第一款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉入门消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>入门消费机第二款拆装练习</td><td>7</td><td class="practice">实操+讲解</td> <td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉入门消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>入门消费机第三款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉入门消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>入门消费机第四款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉入门消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>中端消费机第一款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉中端消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>中端消费机第二款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉中端消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>中端消费机第三款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉中端消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>入门行业机拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉入门行业机整机拆装流程</td></tr>
+                    <tr><td></td><td>消费级穿越机拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉消费级穿越机整机拆装流程</td></tr>
+                    <tr><td></td><td>高端消费机第一款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td> <td>银瑞科技1号楼5楼</td><td>熟悉高端消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>高端消费机第二款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉高端消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>旗舰消费机拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉旗舰消费机整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第一款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第二款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第三款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第四款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第五款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第六款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>遥控器第七款拆装练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉遥控器整机拆装流程</td></tr>
+                    <tr><td></td><td>电池更换电芯练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉电池更换电芯流程</td></tr>
+                    <tr><td></td><td>电池更换电芯练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉电池更换电芯流程</td></tr>
+                    <tr><td></td><td>电池更换电芯练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉电池更换电芯流程</td></tr>
+                    <tr><td></td><td>细微元器件焊接练习</td><td>14</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉细微元器件焊接</td></tr>
+                    <tr><td></td><td>芯片植锡练习</td><td>21</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉芯片植锡</td></tr>
+                    <tr><td></td><td>核心板座子更换练习</td><td>14</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉核心板座子更换</td></tr>
+                    <tr><td></td><td>云台软件标定云台练习</td><td>7</td><td class="practice">实操+讲解</td><td>马老师</td><td>银瑞科技1号楼5楼</td><td>熟悉云台软件标定云台</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>无人机装调检修课程表 © 2023 | 信息来源于教学安排，最终解释权归相关教学部门所有。</p>
+    </footer>
+
+    <script>
+        // 标签页切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // 移除所有按钮和内容的active类
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // 为当前点击的按钮和对应的内容添加active类
+                    button.classList.add('active');
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // 可选：高亮显示“理论”、“实操”等关键词
+            const cells = document.querySelectorAll('td');
+            cells.forEach(cell => {
+                if (cell.textContent.includes('理论教学') || cell.textContent.includes('理论考试')) {
+                    cell.classList.add('theory');
+                } else if (cell.textContent.includes('实操')) {
+                    cell.classList.add('practice');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
